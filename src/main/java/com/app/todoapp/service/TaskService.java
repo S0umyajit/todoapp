@@ -1,5 +1,6 @@
 package com.app.todoapp.service;
 
+import com.app.todoapp.models.Task;
 import com.app.todoapp.repositories.TaskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,15 @@ public class TaskService {
         this.taskRepository = taskRepository;
     }
 
-    public List<String> getAllTask() {
+    public List<Task> getAllTask() {
         return taskRepository.findAll();
+    }
+
+    public void createTask(String title) {
+
+        Task task=new Task();
+        task.setTitle(title);
+        task.setCompleted(false);
+        taskRepository.save(task);
     }
 }
